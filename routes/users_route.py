@@ -6,7 +6,7 @@ from dataBase.mongo import get_collection
 from logger import logger
 from models.User import ProfileModel
 from schema.pagination_filter_schema import PaginationFilterRequest
-from utils.objecteId_str import objectid_to_str
+from utils.objecteId_str import objectid_to_str, str_to_objectid
 
 router = APIRouter(prefix="/users", tags=["Users"])
 

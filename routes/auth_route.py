@@ -18,10 +18,6 @@ def create_credential(credential: CredentialModel):
 
         resultado = collection.insert_one(credential.model_dump(by_alias=True, exclude_none=True))
 
-        created_credential = list(collection.find({
-            "_id": resultado.inserted_id
-        }))[0]
-
     except DuplicateKeyError:
         logger.warning(f"Intento de crear una credencial duplicada: {credential.email}")
         raise HTTPException(status_code=500)
@@ -34,5 +30,5 @@ def create_credential(credential: CredentialModel):
 
     return {
         "mensaje": "Credencial creada exitosamente",
-        "Id": objectid_to_str(created_credential["_id"])
+        "Id": str(resultado.inserted_id)
     }
