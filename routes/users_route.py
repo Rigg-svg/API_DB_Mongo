@@ -5,6 +5,8 @@ from dataBase.mongo import get_collection
 
 from logger import logger
 from models.User import ProfileModel
+from schema.pagination_filter_schema import PaginationFilterRequest
+from utils.objecteId_str import objectid_to_str
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -42,3 +44,37 @@ def save_info(data: ProfileModel):
     return {
         "mensaje": "Información de perfil guardada exitosamente",
     }
+
+@router.post("/getAll") #get all users
+def get_all_users(filter_request: PaginationFilterRequest):
+
+    try:
+
+        collection = get_collection("users")
+
+        projection = {
+        "_id": 1,
+        "firstName": 1,
+        "lastName": 1,
+        "age": 1,
+        "location": 1,
+        "profilePhotos": 1,
+        "bio": 1,
+        "interests": 1
+        }
+
+        users = list(collection.find({}, projection)
+        .skip(filter_request.skip)
+        .limit(filter_request.limit))
+
+
+        for user in users:
+            user["_id"] = objectid_to_str(user["_id"])
+
+        logger.info(f"Usuarios encontrados: {len(users)}")
+
+        return users
+
+    except Exception as e:
+        logger.error(f"Error al obtener todos los usuarios: {e}")
+        raise HTTPException(status_code=500)

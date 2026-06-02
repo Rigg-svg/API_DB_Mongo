@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from schema.interest_filter_schema import ProfileFilterRequest
+from schema.pagination_filter_schema import ProfileFilterRequest
 from utils.objecteId_str import objectid_to_str
 
 
@@ -28,6 +28,7 @@ def get_profiles_by_interests(filter_request: ProfileFilterRequest):
         "_id": 1,
         "firstName": 1,
         "lastName": 1,
+        "age": 1,
         "location": 1,
         "profilePhotos": 1,
         "bio": 1,
