@@ -12,6 +12,8 @@ class ProfileResponseSchema(BaseModel):
 
     last_name: str = Field(alias="lastName")
 
+    age: int = Field(..., ge=18, le=100) #required, must be between 18 and 100
+
     bio: Optional[str] = Field(default=None)
 
     profile_photos: list[str] = Field(default_factory=list, alias="profilePhotos")

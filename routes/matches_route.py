@@ -6,7 +6,7 @@ from dataBase.mongo import get_collection
 from logger import logger
 from models.Match import MatchModel, MatchStatusUpdate
 from utils.objecteId_str import str_to_objectid
-from utils.objecteId_str import str_to_objectid
+
 
 router = APIRouter(prefix="/matches", tags=["Matches"])
 

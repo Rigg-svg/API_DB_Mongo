@@ -10,6 +10,7 @@ from routes.matches_route import router as matches_router
 from routes.messages_routes import router as messages_router
 from routes.notifications_route import router as notifications_router
 from routes.users_route import router as users_router
+from routes.interests_route import router as interests_router
 
 os.makedirs("logs", exist_ok=True)
 
@@ -364,3 +365,4 @@ app.include_router(matches_router)
 app.include_router(messages_router)
 app.include_router(notifications_router)
 app.include_router(users_router)
+app.include_router(interests_router)

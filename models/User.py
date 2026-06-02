@@ -23,6 +23,8 @@ class ProfileModel(BaseModel):
 
     last_name: str = Field(alias="lastName", max_length=50)
 
+    age: int = Field(..., ge=18, le=100) #required, must be between 18 and 100
+
     bio: Optional[str] = Field(default=None, max_length=500)
 
     profile_photos: list[str] = Field(default_factory=list, max_length=5, alias="profilePhotos")
@@ -33,7 +35,7 @@ class ProfileModel(BaseModel):
 
     location: LocationModel
 
-    interests: list[str] = Field(default_factory=list, max_length=10)
+    interests: list[str] = Field(..., min_length=1, max_length=10)
 
     matches: list[str] = Field(default_factory=list)
 

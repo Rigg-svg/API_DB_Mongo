@@ -61,8 +61,6 @@ def get_messages(user_id: str):
             message["senderId"] = objectid_to_str(message["senderId"])
             message["receiverId"] = objectid_to_str(message["receiverId"])
 
-        print(messages)
-
         logger.info(f"Mensajes obtenidos exitosamente para el usuario: {user_id}")
 
     except Exception:
